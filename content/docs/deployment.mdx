@@ -156,6 +156,19 @@ Dashfy runs anywhere you can keep a Node process alive with WebSocket support â€
 example [Fly.io](https://fly.io) or your own VPS. The [Docker](#docker) image works on
 any host that can run containers.
 
+### Verify the WebSocket connection
+
+A successful `GET /health` only checks HTTP. Open the deployed dashboard and check
+that the connection panel shows **Connected** with **WebSocket** as the protocol.
+In the browser's Network panel, look for a `/socket.io/` request with
+`transport=websocket` and a `101 Switching Protocols` response.
+
+If the page loads but the upgrade fails, check that the proxy forwards WebSocket
+upgrades on the same port as the dashboard. Some hosts require an explicit setting.
+For example, on a [Gregale plan with WebSocket support](https://gregale.dev/docs/networking#public-websockets),
+run `gregale app my-dashboard --websocket-enabled` with your app name.
+Reload the dashboard to check that it reconnects.
+
 ## Live reference
 
 The official demo runs the single-port production build described above at
